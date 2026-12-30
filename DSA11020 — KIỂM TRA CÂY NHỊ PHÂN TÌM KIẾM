@@ -1,0 +1,76 @@
+#include <bits/stdc++.h>
+using namespace std;
+vector<int> res;
+struct Node
+{
+    Node *trai,*phai;
+    int giatri;
+    Node(int x)
+    {
+        giatri=x;
+        trai=phai=NULL;
+    }
+};
+void preorde(Node *tmp)
+{
+    if(tmp==NULL)
+        return;
+    preorde(tmp->trai);
+    res.push_back(tmp->giatri);
+    preorde(tmp->phai);
+
+}
+void inser(Node *tmp,int x)
+{
+    if(x<tmp->giatri)
+    {
+        if(tmp->trai==NULL)
+        {
+            tmp->trai=new Node(x);
+        }
+        else
+            inser(tmp->trai,x);
+    }
+    else
+    {
+        if(tmp->phai==NULL)
+        {
+            tmp->phai=new Node(x);
+        }
+        else
+            inser(tmp->phai,x);
+
+    }
+}
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--)
+    {
+        int m,check=0;
+        cin>>m;
+        vector<int> a(m);
+        for(int i=0; i<m; i++)
+        {
+            cin>>a[i];
+        }
+        for(int i=0; i<m-1; i++)
+        {
+            if(a[i]<a[i+1])
+            {
+                check=0;
+            }
+            else
+            {
+                check=1;
+                break;
+            }
+        }
+        if(check==0)
+            cout<<1<<endl;
+        else
+            cout<<0<<endl;
+
+    }
+}
